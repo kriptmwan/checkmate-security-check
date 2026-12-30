@@ -1,0 +1,17 @@
+version: 1
+environment:
+  packages: [python-3.13]
+checks:
+  security:
+    description: >-
+      Reusable security check: committed secrets and .env files, unpinned
+      container bases, root containers, unpinned GitHub Actions, write-all
+      workflow permissions, pull_request_target, and curl-pipe-shell installs.
+      Runs on every pull request and after merge; no network access needed.
+    cmd: python3 security_check.py .
+    trigger: [presubmit, postsubmit]
+    timeout: 5m
+  unit-tests:
+    description: Unit tests proving each security rule fires and clean repos pass.
+    cmd: python3 -m unittest -v
+    timeout: 5m
