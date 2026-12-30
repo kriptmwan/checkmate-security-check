@@ -1,0 +1,6 @@
+# Reviewed false-positive paths for security_check.py, one glob per line.
+# Example (commented out): docs/fixtures/**
+# Never allowlist a real secret; revoke it and remove it from history.
+
+
+
